@@ -1,0 +1,114 @@
+# =============================================================================
+# hugo.toml — Configuração principal do site Hugo + tema Hextra
+# Documentação do Hextra: https://imfing.github.io/hextra/docs/
+# =============================================================================
+
+# --- Configurações básicas do site ------------------------------------------
+baseURL = 'https://exemplo.com/'   # Troque pela URL final do seu site em produção
+title   = 'Meu Blog'               # Título exibido na navbar e nas abas do navegador
+
+# Idioma padrão do conteúdo. Usamos pt-br (português do Brasil).
+# Isso afeta traduções internas do tema, formatação e a tag <html lang="...">.
+# 'locale' substitui o antigo 'languageCode' (Hugo v0.158+).
+locale                 = 'pt-br'
+defaultContentLanguage = 'pt-br'
+
+# Se true, mostra rascunhos (drafts) no build. Deixe false em produção.
+buildDrafts = false
+buildFuture = false   # Não publica posts com data futura no build final
+
+# Habilita geração de robots.txt (útil para SEO).
+enableRobotsTXT = true
+
+# --- Tema via Módulo Hugo ----------------------------------------------------
+# O Hextra é importado como MÓDULO Hugo (Go modules), NÃO como submódulo git.
+# O import abaixo é resolvido pelo go.mod. Para atualizar o tema:
+#   hugo mod get -u github.com/imfing/hextra
+[module]
+  [[module.imports]]
+    path = "github.com/imfing/hextra"
+
+# --- Renderização de Markdown (Goldmark) -------------------------------------
+[markup]
+  [markup.goldmark.renderer]
+    # unsafe = true permite HTML embutido no Markdown, necessário para vários
+    # recursos e shortcodes do Hextra (callouts, <details>, etc.).
+    unsafe = true
+  # Realce de sintaxe (syntax highlighting) dos blocos de código.
+  [markup.highlight]
+    noClasses   = false   # false = usa classes CSS do tema (permite claro/escuro)
+    codeFences  = true    # Habilita highlight em blocos ``` ```
+    lineNos     = false   # Não numera linhas por padrão (pode ativar por bloco)
+    guessSyntax = true    # Tenta adivinhar a linguagem quando não especificada
+  # Tabela de conteúdo (TOC): faixa de headings considerados.
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel   = 3
+
+# --- Menu principal (navbar) -------------------------------------------------
+# Cada entrada vira um link na barra de navegação superior.
+# 'weight' controla a ordem (menor aparece primeiro).
+[menu]
+  [[menu.main]]
+    name    = "Blog"
+    pageRef = "/posts"   # Aponta para a seção de posts (content/posts/)
+    weight  = 1
+  [[menu.main]]
+    name    = "Sobre"
+    pageRef = "/about"
+    weight  = 2
+  # Ícone de busca no canto direito da navbar (recurso do Hextra).
+  [[menu.main]]
+    name   = "Buscar"
+    weight = 3
+    [menu.main.params]
+      type = "search"
+  # Ícone do GitHub no canto direito da navbar.
+  [[menu.main]]
+    name   = "GitHub"
+    weight = 4
+    url    = "https://github.com/rntdek"
+    [menu.main.params]
+      icon = "github"
+
+# --- Parâmetros específicos do tema Hextra -----------------------------------
+[params]
+  # Descrição padrão do site (usada em SEO e meta tags).
+  description = "Blog pessoal sobre desenvolvimento, tecnologia e estudos."
+
+  # ---- Navbar ----
+  [params.navbar]
+    displayTitle = true    # Mostra o título do site na navbar
+    displayLogo  = false   # Coloque true e configure o logo abaixo se tiver um
+    # [params.navbar.logo]
+    #   path   = "images/logo.svg"
+    #   width  = 40
+    #   height = 20
+
+  # ---- Modo claro/escuro ----
+  # Opções: "light", "dark" ou "system" (segue o sistema do visitante).
+  [params.theme]
+    default       = "system"
+    displayToggle = true   # Mostra o botão de alternância claro/escuro
+
+  # ---- Rodapé (footer) ----
+  [params.footer]
+    enable           = true
+    displayCopyright = true   # Mostra "© Ano Título"
+    displayPoweredBy = true   # Mostra "Powered by Hextra"
+
+  # ---- Página de listagem do blog ----
+  [params.blog]
+    [params.blog.list]
+      displayTags = true   # Mostra as tags na listagem de posts
+      # A ordenação é por data decrescente (mais recente primeiro) — padrão Hugo.
+
+  # ---- Largura do conteúdo da página ----
+  [params.page]
+    width = "normal"   # Opções: "full", "wide" ou "normal"
+
+  # ---- Realce de código: botão de copiar ----
+  [params.highlight]
+    [params.highlight.copy]
+      enable  = true
+      display = "hover"   # Botão "copiar" aparece ao passar o mouse

@@ -1,0 +1,22 @@
+# ---- Saída de build do Hugo ----
+# Site final gerado por `hugo` (não versionar)
+/public/
+# Cache de assets processados (imagens, SCSS) do Hugo
+/resources/
+# Lock temporário do build
+.hugo_build.lock
+
+# ---- Dependências ----
+# Caso use pacotes npm (ex.: para assets)
+/node_modules/
+
+# ---- Arquivos de sistema / editores ----
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# ---- Ambiente ----
+.env
+.env.local
