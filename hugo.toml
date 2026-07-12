@@ -20,6 +20,10 @@ buildFuture = false   # Não publica posts com data futura no build final
 # Habilita geração de robots.txt (útil para SEO).
 enableRobotsTXT = true
 
+# Remove acentos ao gerar URLs (ex.: "Organização" -> "organizacao"),
+# deixando os endereços dos posts em ASCII limpo.
+removePathAccents = true
+
 # --- Tema via Módulo Hugo ----------------------------------------------------
 # O Hextra é importado como MÓDULO Hugo (Go modules), NÃO como submódulo git.
 # O import abaixo é resolvido pelo go.mod. Para atualizar o tema:
@@ -45,13 +49,22 @@ enableRobotsTXT = true
     startLevel = 2
     endLevel   = 3
 
+# --- URLs dos posts (permalinks) ---------------------------------------------
+# Os posts vivem em content/posts/, mas são servidos na RAIZ do site.
+# ':slug' usa o campo 'slug' do front matter e, se ausente, cai para uma
+# versão amigável do título. Ex.: "Meu Primeiro Post" -> /meu-primeiro-post/.
+# Resultado: a rota /posts/... deixa de existir; cada post fica em /titulo/.
+[permalinks]
+  posts = "/:slug/"
+
 # --- Menu principal (navbar) -------------------------------------------------
 # Cada entrada vira um link na barra de navegação superior.
 # 'weight' controla a ordem (menor aparece primeiro).
+# (Não há item "Blog": a própria HOME já é a listagem dos posts.)
 [menu]
   [[menu.main]]
-    name    = "Blog"
-    pageRef = "/posts"   # Aponta para a seção de posts (content/posts/)
+    name    = "Exemplo"
+    pageRef = "/exemplo"
     weight  = 1
   [[menu.main]]
     name    = "Sobre"
@@ -60,13 +73,13 @@ enableRobotsTXT = true
   # Ícone de busca no canto direito da navbar (recurso do Hextra).
   [[menu.main]]
     name   = "Buscar"
-    weight = 3
+    weight = 4
     [menu.main.params]
       type = "search"
   # Ícone do GitHub no canto direito da navbar.
   [[menu.main]]
     name   = "GitHub"
-    weight = 4
+    weight = 5
     url    = "https://github.com/rntdek"
     [menu.main.params]
       icon = "github"

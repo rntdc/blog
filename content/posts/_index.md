@@ -1,18 +1,24 @@
 ---
-# _index.md da seção de posts (a listagem do blog, acessível em /posts)
+# _index.md da seção de posts.
+# Os posts continuam organizados fisicamente em content/posts/ (boa prática),
+# mas:
+#   - a rota /posts NÃO é renderizada (ver _build abaixo);
+#   - cada post é servido na RAIZ via [permalinks] no hugo.toml (ex.: /titulo/).
+# A listagem de todos os posts fica na HOME (layouts/index.html).
 title: Blog
-# 'toc: false' desativa a tabela de conteúdo nesta página de listagem.
 toc: false
 # ------------------------------------------------------------------------
-# cascade: aplica 'type: blog' a ESTA página E a TODOS os posts filhos.
-# É isso que faz o Hextra renderizar:
-#   - esta _index.md como a LISTAGEM de blog (com datas e tags);
-#   - cada post filho com o layout de POST individual (data, tags, etc.).
-# A listagem já vem ordenada por data DECRESCENTE (mais recente primeiro),
-# que é o comportamento padrão do Hugo para seções.
-# ------------------------------------------------------------------------
+# cascade: aplica 'type: blog' a TODOS os posts filhos, para que usem o
+# layout de POST individual do Hextra (com data, tags, etc.).
 cascade:
   type: blog
+# ------------------------------------------------------------------------
+# build: impede que ESTA página de seção gere a rota /posts.
+#   render: never -> não gera /posts/index.html (rota /posts deixa de existir)
+#   list:   never -> não aparece em listagens/sitemap
+# Isso afeta SOMENTE a página de listagem; os posts filhos continuam sendo
+# renderizados normalmente (na raiz, por causa dos permalinks).
+build:
+  render: never
+  list: never
 ---
-
-Todos os posts, do mais recente para o mais antigo.
